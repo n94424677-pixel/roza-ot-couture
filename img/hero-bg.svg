@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1019"/>
+      <stop offset=".55" stop-color="#7B1E2B"/>
+      <stop offset="1" stop-color="#1A1A1A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".28" r=".6">
+      <stop offset="0" stop-color="#C9A84C" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#C9A84C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9A84C" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#7B1E2B" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#1A1A1A" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8D3B0"/>
+      <stop offset=".5" stop-color="#C9A84C"/>
+      <stop offset="1" stop-color="#9A7420"/>
+    </linearGradient>
+    <g id="dia">
+      <path d="M0 -11 L8 0 L0 11 L-8 0 Z" fill="url(#goldGrad)"/>
+      <path d="M0 -5 L3.5 0 L0 5 L-3.5 0 Z" fill="#12060a"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".16" stroke="#000" stroke-width="2">
+    <path d="M0 120h1600M0 240h1600M0 360h1600M0 480h1600M0 600h1600M0 720h1600"/>
+    <path d="M120 0v900M320 0v900M1280 0v900M1480 0v900"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- Дверь -->
+  <rect x="640" y="180" width="320" height="620" rx="6" fill="#12060a"/>
+  <rect x="660" y="200" width="280" height="580" rx="4" fill="url(#glass)"/>
+  <path d="M800 200v580" stroke="#0a0405" stroke-width="10"/>
+  <rect x="770" y="470" width="14" height="90" rx="7" fill="#C9A84C" opacity=".8"/>
+  <rect x="816" y="470" width="14" height="90" rx="7" fill="#C9A84C" opacity=".8"/>
+
+  <!-- Карниз сверху -->
+  <path d="M430 140 H1170" stroke="url(#goldGrad)" stroke-width="3"/>
+  <path d="M430 152 H1170" stroke="url(#goldGrad)" stroke-width="1" opacity=".6"/>
+  <use href="#dia" x="430" y="146"/>
+  <use href="#dia" x="1170" y="146"/>
+  <use href="#dia" x="800" y="146"/>
+
+  <!-- Левая пилястра -->
+  <g stroke="url(#goldGrad)" fill="none">
+    <path d="M500 170 V770" stroke-width="3"/>
+    <path d="M470 170 V770" stroke-width="1" opacity=".55"/>
+    <path d="M500 170 H470 M500 770 H470" stroke-width="2"/>
+  </g>
+  <use href="#dia" x="485" y="210"/><use href="#dia" x="485" y="290"/><use href="#dia" x="485" y="370"/><use href="#dia" x="485" y="450"/><use href="#dia" x="485" y="530"/><use href="#dia" x="485" y="610"/><use href="#dia" x="485" y="690"/>
+
+  <!-- Правая пилястра -->
+  <g stroke="url(#goldGrad)" fill="none">
+    <path d="M1100 170 V770" stroke-width="3"/>
+    <path d="M1130 170 V770" stroke-width="1" opacity=".55"/>
+    <path d="M1100 170 H1130 M1100 770 H1130" stroke-width="2"/>
+  </g>
+  <use href="#dia" x="1115" y="210"/><use href="#dia" x="1115" y="290"/><use href="#dia" x="1115" y="370"/><use href="#dia" x="1115" y="450"/><use href="#dia" x="1115" y="530"/><use href="#dia" x="1115" y="610"/><use href="#dia" x="1115" y="690"/>
+
+  <!-- Пол -->
+  <rect y="800" width="1600" height="100" fill="#0d0709"/>
+  <path d="M0 800h1600" stroke="#C9A84C" stroke-width="2" opacity=".35"/>
+  <rect width="1600" height="900" fill="url(#glow)" opacity=".4"/>
+</svg>

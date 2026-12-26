@@ -1,0 +1,576 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7B1E2B">
+    <title>Кабинет владельца — Роза от Кутюр</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <style>
+        [hidden]{display:none!important}
+        .page-hero{padding:150px 0 60px;background:var(--gradient-hero);text-align:center}
+        .page-hero h1{color:#fff}
+        .page-hero .lead{color:var(--color-gray-light);max-width:720px;margin:0 auto}
+        .gate{max-width:430px;margin:40px auto;background:var(--color-white);border-radius:8px;box-shadow:var(--shadow-card);padding:34px;display:flex;flex-direction:column;gap:14px;text-align:center}
+        .gate h2{margin:0}
+        .admgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+        .admform{background:var(--color-white);border-radius:8px;box-shadow:var(--shadow-card);padding:24px;display:flex;flex-direction:column;gap:12px}
+        .admform h3{margin:0 0 4px}
+        .fl2{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-gray-dark)}
+        .ff{display:flex;flex-direction:column;gap:6px}
+        .fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .fs,.fta,.fi{width:100%;background:var(--color-gray-light);border:1.5px solid rgba(0,0,0,.12);border-radius:6px;padding:12px 14px;font:inherit;font-size:.95rem;color:var(--color-black)}
+        .fta{resize:vertical;min-height:70px}
+        .fi:focus,.fs:focus,.fta:focus{outline:none;border-color:var(--color-gold);box-shadow:0 0 0 3px rgba(201,168,76,.2)}
+        .fi.bad{border-color:#B3403A}
+        .err{font-size:.75rem;color:#B3403A;display:none}
+        .err.show{display:block}
+        .chk{display:flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer}
+        .chk input{width:20px;height:20px;accent-color:var(--color-bordo)}
+        .photoprev{width:100%;aspect-ratio:4/3;border-radius:6px;border:1.5px dashed rgba(0,0,0,.2);background:var(--color-gray-light);display:grid;place-items:center;overflow:hidden;color:var(--color-gray-dark);font-size:.82rem;text-align:center;padding:8px}
+        .photoprev img{width:100%;height:100%;object-fit:cover}
+        .admlist{display:grid;gap:10px;max-height:600px;overflow:auto;padding-right:6px}
+        .arow{display:flex;gap:12px;align-items:center;background:var(--color-white);border-radius:8px;box-shadow:var(--shadow-card);padding:12px}
+        .arow .th{width:56px;height:56px;border-radius:6px;overflow:hidden;background:var(--color-gray-light);display:grid;place-items:center;flex:none;font-weight:800;color:var(--color-bordo)}
+        .arow .th img{width:100%;height:100%;object-fit:cover}
+        .arow .th svg{width:30px;height:30px;color:var(--color-bordo)}
+        .arow .ai{flex:1;min-width:0}
+        .arow .ai b{display:block;font-size:.92rem;color:var(--color-black)}
+        .arow .ai span{color:var(--color-gray-dark);font-size:.76rem;word-break:break-all}
+        .arow .aa{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+        .iconbtn{width:34px;height:34px;border:1.5px solid rgba(0,0,0,.15);border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--color-bordo);cursor:pointer;font-size:.95rem;flex:none}
+        .iconbtn:hover{border-color:var(--color-gold);color:var(--color-gold)}
+        .iconbtn.del:hover{border-color:#B3403A;color:#B3403A}
+        .iconbtn.on{border-color:var(--color-gold);color:var(--color-gold)}
+        .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+        .theme-btn{padding:14px 12px;border-radius:8px;cursor:pointer;border:2px solid rgba(0,0,0,.12);background:var(--color-gray-light);font-weight:600;font-size:.88rem;color:var(--color-black);display:flex;flex-direction:column;gap:8px;align-items:center}
+        .theme-btn i{width:100%;height:26px;border-radius:5px}
+        .theme-btn.active{border-color:var(--color-gold);box-shadow:0 0 0 3px rgba(201,168,76,.25)}
+        @media (max-width:980px){.admgrid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><span class="logo-text">Роза от Кутюр</span></a>
+            <nav>
+                <ul class="nav-menu" id="navMenu"><li><a href="index.html" class="nav-link">Главная</a></li><li><a href="rozy.html" class="nav-link">Розы</a></li><li><a href="monobukety.html" class="nav-link">Монобукеты</a></li><li><a href="belye.html" class="nav-link">Бельё</a></li><li><a href="komplekty.html" class="nav-link">Комплекты</a></li><li><a href="o-nas.html" class="nav-link">О нас</a></li><li><a href="kontakty.html" class="nav-link">Контакты</a></li><li><a href="admin.html" class="nav-link">Кабинет</a></li></ul>
+            </nav>
+            <a href="tel:+79269642658" class="phone-btn">+7 (926) 964-26-58</a>
+            <button class="burger" id="burgerBtn" aria-label="Меню"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Кабинет владельца</h1>
+            <p class="lead">Витрина, цветы, акции, медиа, темы и резервные копии.</p>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+
+            <div class="gate" id="adminGate">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.7" style="margin:0 auto"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <h2>Вход в систему</h2>
+                <input class="fi" id="admPass" type="password" placeholder="Введите пароль" autocomplete="current-password">
+                <span class="err" id="admErr">Неверный пароль</span>
+                <button class="btn-order" id="admLogin" type="button" style="padding:14px">Войти</button>
+            </div>
+
+            <div id="adminPanel" hidden>
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px">
+                    <h2 style="margin:0">Управление магазином</h2>
+                    <button class="btn-order" id="admLogout" type="button" style="margin-left:auto;padding:10px 18px;background:var(--color-gray-dark);width:auto">Выйти</button>
+                </div>
+
+                <div class="filters" style="justify-content:flex-start">
+                    <button class="filter-btn active" data-atab="products" type="button">Витрина</button>
+                    <button class="filter-btn" data-atab="types" type="button">Цветы</button>
+                    <button class="filter-btn" data-atab="promos" type="button">Акции</button>
+                    <button class="filter-btn" data-atab="media" type="button">Медиа</button>
+                    <button class="filter-btn" data-atab="themes" type="button">Темы</button>
+                    <button class="filter-btn" data-atab="backup" type="button">Бэкап</button>
+                </div>
+
+                <!-- ВИТРИНА -->
+                <div id="atab-products">
+                    <div class="admgrid">
+                        <div class="admform">
+                            <h3 id="pFormTitle">Новая позиция</h3>
+                            <input type="hidden" id="pId">
+                            <div class="ff"><label class="fl2">Название *</label><input class="fi" id="pName" placeholder="Букет «Страсть» / Комплект «Нежность»"><span class="err" data-for="pName">Обязательное поле</span></div>
+                            <div class="fg2">
+                                <div class="ff"><label class="fl2">Тип позиции</label>
+                                    <select class="fs" id="pKind">
+                                        <option value="bouquet">Букет</option>
+                                        <option value="basket">Корзина</option>
+                                        <option value="mono">Монобукет</option>
+                                        <option value="lingerie">Бельё</option>
+                                        <option value="set">Комплект</option>
+                                    </select>
+                                </div>
+                                <div class="ff"><label class="fl2">Цена, ₽ *</label><input class="fi" id="pPrice" type="number" min="0" step="50" placeholder="3500"><span class="err" data-for="pPrice">Укажите цену</span></div>
+                            </div>
+                            <div class="fg2">
+                                <div class="ff"><label class="fl2">Статус</label>
+                                    <select class="fs" id="pStatus"><option value="in">В наличии</option><option value="reserved">Зарезервировано</option><option value="out">Нет в наличии</option></select>
+                                </div>
+                                <div class="ff"><label class="fl2">Оттенок превью</label><select class="fs" id="pPal"></select></div>
+                            </div>
+                            <div class="ff"><label class="fl2">Описание</label><textarea class="fta" id="pDesc" placeholder="Состав, размеры, оттенки…"></textarea></div>
+                            <div class="ff"><label class="fl2">Фото товара</label>
+                                <div class="photoprev" id="pPhotoPrev">Нет фото</div>
+                                <div style="display:flex;gap:8px">
+                                    <button class="btn-order" id="pPhotoBtn" type="button" style="width:auto;padding:10px 16px;background:var(--color-gray-dark)">Загрузить</button>
+                                    <button class="btn-order" id="pPhotoClear" type="button" style="width:auto;padding:10px 16px;background:var(--color-gray-dark)">Сбросить</button>
+                                </div>
+                                <input type="file" id="pPhotoInput" accept="image/*" hidden>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn-order" id="pSave" type="button" style="width:auto;padding:13px 22px">Сохранить</button>
+                                <button class="btn-order" id="pNew" type="button" style="width:auto;padding:13px 22px;background:var(--color-gray-dark)">Очистить</button>
+                            </div>
+                            <p style="font-size:.78rem;color:var(--color-gray-dark);margin:0">Позиции типа «Бельё» появляются на странице «Бельё», типа «Комплект» — на странице «Комплекты». Остальные — в витрине конструктора кабинета.</p>
+                        </div>
+                        <div>
+                            <div class="fl2" style="margin-bottom:10px">Позиции · <span id="pCount">0</span></div>
+                            <div class="admlist" id="pList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ЦВЕТЫ -->
+                <div id="atab-types" hidden>
+                    <div class="admgrid">
+                        <div class="admform">
+                            <h3 id="tFormTitle">Новый цветок</h3>
+                            <input type="hidden" id="tId">
+                            <div class="ff"><label class="fl2">Название *</label><input class="fi" id="tName" placeholder="Роза Россия 60"><span class="err" data-for="tName">Обязательное поле</span></div>
+                            <div class="ff"><label class="fl2">Цена за стебель, ₽ *</label><input class="fi" id="tPrice" type="number" min="0" step="10" placeholder="180"><span class="err" data-for="tPrice">Укажите цену</span></div>
+                            <div class="ff"><label class="fl2">Фото цветка</label>
+                                <div class="photoprev" id="tPhotoPrev">Нет фото</div>
+                                <div style="display:flex;gap:8px">
+                                    <button class="btn-order" id="tPhotoBtn" type="button" style="width:auto;padding:10px 16px;background:var(--color-gray-dark)">Загрузить фото</button>
+                                    <button class="btn-order" id="tPhotoClear" type="button" style="width:auto;padding:10px 16px;background:var(--color-gray-dark)">Сбросить</button>
+                                </div>
+                                <input type="file" id="tPhotoInput" accept="image/*" hidden>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn-order" id="tSave" type="button" style="width:auto;padding:13px 22px">Сохранить</button>
+                                <button class="btn-order" id="tNew" type="button" style="width:auto;padding:13px 22px;background:var(--color-gray-dark)">Очистить</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="fl2" style="margin-bottom:10px">Цветы · <span id="tCount">0</span></div>
+                            <div class="admlist" id="tList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- АКЦИИ -->
+                <div id="atab-promos" hidden>
+                    <div class="admgrid">
+                        <div class="admform">
+                            <h3 id="pmFormTitle">Новая акция</h3>
+                            <input type="hidden" id="pmId">
+                            <div class="ff"><label class="fl2">Название *</label><input class="fi" id="pmTitle" placeholder="Пятница −15% на все розы"><span class="err" data-for="pmTitle">Обязательное поле</span></div>
+                            <div class="ff"><label class="fl2">Текст на баннере</label><input class="fi" id="pmText" placeholder="До конца января"></div>
+                            <div class="fg2">
+                                <div class="ff"><label class="fl2">Скидка, %</label><input class="fi" id="pmDiscount" type="number" min="0" max="90" placeholder="15"></div>
+                                <div class="ff"><label class="fl2">Дата начала</label><input class="fi" id="pmStart" type="date"></div>
+                            </div>
+                            <div class="fg2">
+                                <div class="ff"><label class="fl2">Дата окончания</label><input class="fi" id="pmEnd" type="date"></div>
+                                <div class="ff" style="justify-content:flex-end"><label class="chk"><input type="checkbox" id="pmActive" checked> Показывать на сайте</label></div>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn-order" id="pmSave" type="button" style="width:auto;padding:13px 22px">Сохранить</button>
+                                <button class="btn-order" id="pmNew" type="button" style="width:auto;padding:13px 22px;background:var(--color-gray-dark)">Очистить</button>
+                            </div>
+                            <p style="font-size:.78rem;color:var(--color-gray-dark);margin:0">Кнопка «глаз» в списке скрывает акцию без удаления. На сайте одновременно показываются до трёх активных акций.</p>
+                        </div>
+                        <div>
+                            <div class="fl2" style="margin-bottom:10px">Акции · <span id="pmCount">0</span></div>
+                            <div class="admlist" id="pmList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- МЕДИА -->
+                <div id="atab-media" hidden>
+                    <div class="admform" style="max-width:900px">
+                        <h3>Фото и видео сайта</h3>
+                        <p style="font-size:.85rem;color:var(--color-gray-dark);margin:0">Фото загружаются с устройства и сжимаются автоматически. Для видео укажите путь к файлу в папке <b>video</b> (например <b>video/store-tour.mp4</b>) или внешнюю ссылку — видеофайлы слишком большие для хранения в браузере.</p>
+                        <div class="admlist" id="mediaList" style="max-height:none"></div>
+                        <input type="file" id="mediaPhotoInput" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <!-- ТЕМЫ -->
+                <div id="atab-themes" hidden>
+                    <div class="admform" style="max-width:820px">
+                        <h3>Праздничная тема сайта</h3>
+                        <div class="theme-grid" id="themeGrid">
+                            <button class="theme-btn" type="button" data-theme-set=""><i style="background:linear-gradient(135deg,#7B1E2B,#C9A84C)"></i>Без темы</button>
+                            <button class="theme-btn" type="button" data-theme-set="newyear"><i style="background:linear-gradient(135deg,#1F3A5F,#CFD8E3)"></i>Новый год</button>
+                            <button class="theme-btn" type="button" data-theme-set="feb23"><i style="background:linear-gradient(135deg,#39402C,#B7C09A)"></i>23 февраля</button>
+                            <button class="theme-btn" type="button" data-theme-set="feb14"><i style="background:linear-gradient(135deg,#5A1E2E,#E58BA1)"></i>14 февраля</button>
+                            <button class="theme-btn" type="button" data-theme-set="mar8"><i style="background:linear-gradient(135deg,#4A2430,#E7A8BE)"></i>8 марта</button>
+                            <button class="theme-btn" type="button" data-theme-set="russia"><i style="background:linear-gradient(180deg,#fff 33%,#0039A6 33% 66%,#D52B1E 66%)"></i>День России</button>
+                            <button class="theme-btn" type="button" data-theme-set="sep1"><i style="background:linear-gradient(135deg,#1F3A2E,#D9B45B)"></i>1 сентября</button>
+                            <button class="theme-btn" type="button" data-theme-set="teacher"><i style="background:linear-gradient(135deg,#2E2440,#B795CC)"></i>День учителя</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- БЭКАП -->
+                <div id="atab-backup" hidden>
+                    <div class="admform" style="max-width:720px">
+                        <h3>Резервная копия</h3>
+                        <textarea class="fta" id="backupTa" style="min-height:180px;font-family:monospace;font-size:.75rem"></textarea>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button class="btn-order" id="backupCopy" type="button" style="width:auto;padding:11px 18px;background:var(--color-gray-dark)">Скопировать</button>
+                            <button class="btn-order" id="backupApply" type="button" style="width:auto;padding:11px 18px">Применить</button>
+                            <button class="btn-order" id="resetDemo" type="button" style="width:auto;padding:11px 18px;background:#B3403A">Сбросить ассортимент</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="copyright">© <span data-year>2026</span> Роза от Кутюр · Все права защищены</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/style-switcher.js"></script>
+    <script>
+    (function () {
+        'use strict';
+        var $ = function (s, c) { return (c || document).querySelector(s); };
+        var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+        var PASS = 'RozaKutur2026!';
+        var LS = 'rk-couture-v1', LSP = 'rk-promos', LST = 'rk-theme', LSM = 'rk-media';
+
+        var BP = [
+            { id: 'poudre', n: 'Пудра', a: '#D98A9C', b: '#E7A8BE' },
+            { id: 'bordeaux', n: 'Бордо', a: '#8E2F44', b: '#C96F8E' },
+            { id: 'creme', n: 'Крем', a: '#D9B98C', b: '#E8D3B0' },
+            { id: 'lavande', n: 'Лаванда', a: '#8A5FA8', b: '#B795CC' },
+            { id: 'sunset', n: 'Закат', a: '#D96A3B', b: '#E89A6B' }
+        ];
+        var KIND = { bouquet: 'Букет', basket: 'Корзина', mono: 'Монобукет', lingerie: 'Бельё', set: 'Комплект' };
+        var STATUS = { in: 'В наличии', reserved: 'Резерв', out: 'Нет в наличии' };
+        var PHOTO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l6-5 4 3 4-4 4 4"/></svg>';
+        var PLAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>';
+        var ROSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><circle cx="12" cy="9" r="1.8"/><path d="M12 13v8M12 17c-2.4-.8-3.6-2.4-3.6-2.4M12 19c2.4-.8 3.6-2.4 3.6-2.4"/></svg>';
+
+        function seed() {
+            return {
+                types: [
+                    { id: 'r50', name: 'Роза Россия 50', price: 150, photo: null },
+                    { id: 'r60', name: 'Роза Россия 60', price: 180, photo: null },
+                    { id: 'e60', name: 'Роза Эквадор 60', price: 300, photo: null },
+                    { id: 'e70', name: 'Роза Эквадор 70', price: 350, photo: null },
+                    { id: 'b60', name: 'Роза кустовая 60', price: 350, photo: null }
+                ],
+                products: [
+                    { id: 'p1', kind: 'mono', name: '25 роз Россия 60', price: 4500, status: 'in', desc: 'Классический монобукет в чёрной упаковке.', pal: 'bordeaux', photo: null },
+                    { id: 'p2', kind: 'basket', name: 'Корзина «Страсть»', price: 6750, status: 'in', desc: '25 эквадорских роз в корзине с лентой.', pal: 'bordeaux', photo: null },
+                    { id: 'p3', kind: 'lingerie', name: 'Комплект «Красное кружево»', price: 3900, status: 'in', desc: 'Бюстгальтер, пояс и трусики из алого кружева.', pal: 'bordeaux', photo: null },
+                    { id: 'p4', kind: 'set', name: 'Комплект «Два подарка»', price: 9900, status: 'in', desc: 'Корзина роз + комплект белья в фирменной упаковке.', pal: 'bordeaux', photo: null }
+                ]
+            };
+        }
+        var store = seed();
+        try { var raw = localStorage.getItem(LS); if (raw) { var d = JSON.parse(raw); if (d && d.types && d.products) store = d; } } catch (e) {}
+        function save() { try { localStorage.setItem(LS, JSON.stringify(store)); return true; } catch (e) { return false; } }
+
+        function money(n) { return Number(n).toLocaleString('ru-RU') + ' ₽'; }
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function uid() { return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+        function palById(id) { return BP.filter(function (x) { return x.id === id; })[0] || BP[0]; }
+        function refreshSite() { if (window.RKRenderPromos) window.RKRenderPromos(); if (window.RKApplyMedia) window.RKApplyMedia(); }
+
+        /* ---------- Вход ---------- */
+        function isAuth() { try { return sessionStorage.getItem('rk-admin') === '1'; } catch (e) { return false; } }
+        function renderGate() {
+            $('#adminGate').hidden = isAuth();
+            $('#adminPanel').hidden = !isAuth();
+            if (isAuth()) renderAll();
+        }
+        $('#admLogin').addEventListener('click', function () {
+            if ($('#admPass').value === PASS) {
+                try { sessionStorage.setItem('rk-admin', '1'); } catch (e) {}
+                $('#admErr').classList.remove('show');
+                renderGate();
+            } else { $('#admErr').classList.add('show'); }
+        });
+        $('#admPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#admLogin').click(); });
+        $('#admLogout').addEventListener('click', function () { try { sessionStorage.removeItem('rk-admin'); } catch (e) {} renderGate(); });
+
+        /* ---------- Вкладки ---------- */
+        var TABS = { products: '#atab-products', types: '#atab-types', promos: '#atab-promos', media: '#atab-media', themes: '#atab-themes', backup: '#atab-backup' };
+        $$('[data-atab]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var t = b.getAttribute('data-atab');
+                $$('[data-atab]').forEach(function (x) { x.classList.toggle('active', x === b); });
+                Object.keys(TABS).forEach(function (k) { $(TABS[k]).hidden = (k !== t); });
+                if (t === 'backup') $('#backupTa').value = JSON.stringify(store, null, 1);
+                if (t === 'media') renderMedia();
+            });
+        });
+
+        $('#pPal').innerHTML = BP.map(function (p) { return '<option value="' + p.id + '">' + p.n + '</option>'; }).join('');
+
+        function renderAll() { renderProducts(); renderTypes(); renderPromos(); renderMedia(); markTheme(); }
+
+        /* ---------- Витрина ---------- */
+        function renderProducts() {
+            $('#pCount').textContent = store.products.length;
+            $('#pList').innerHTML = store.products.map(function (p) {
+                var pal = palById(p.pal);
+                var th = p.photo ? '<img src="' + p.photo + '" alt="">' : '';
+                var st = p.photo ? '' : ' style="background:linear-gradient(135deg,' + pal.a + ',' + pal.b + ')"';
+                return '<div class="arow"><span class="th"' + st + '>' + th + '</span><span class="ai"><b>' + esc(p.name) + '</b><span>' + (KIND[p.kind] || p.kind) + ' · ' + money(p.price) + ' · ' + (STATUS[p.status] || '') + '</span></span><span class="aa"><button class="iconbtn pedit" data-id="' + p.id + '" title="Редактировать">✎</button><button class="iconbtn del pdel" data-id="' + p.id + '" title="Удалить">✕</button></span></div>';
+            }).join('') || '<p style="color:var(--color-gray-dark);font-size:.85rem">Позиций нет.</p>';
+            $$('.pedit').forEach(function (b) { b.onclick = function () { loadProduct(store.products.filter(function (x) { return x.id === b.dataset.id; })[0]); }; });
+            $$('.pdel').forEach(function (b) { b.onclick = function () { if (confirm('Удалить позицию?')) { store.products = store.products.filter(function (x) { return x.id !== b.dataset.id; }); save(); renderProducts(); } }; });
+        }
+        var editPhoto = null;
+        function photoPrev() { $('#pPhotoPrev').innerHTML = editPhoto ? '<img src="' + editPhoto + '" alt="">' : 'Нет фото'; }
+        function loadProduct(p) {
+            $('#pFormTitle').textContent = p ? 'Редактирование' : 'Новая позиция';
+            $('#pId').value = p ? p.id : '';
+            $('#pName').value = p ? p.name : '';
+            $('#pKind').value = p ? p.kind : 'bouquet';
+            $('#pPrice').value = p ? p.price : '';
+            $('#pStatus').value = p ? p.status : 'in';
+            $('#pPal').value = p ? p.pal : 'bordeaux';
+            $('#pDesc').value = p ? (p.desc || '') : '';
+            editPhoto = p ? (p.photo || null) : null; photoPrev();
+        }
+        $('#pPhotoBtn').onclick = function () { $('#pPhotoInput').click(); };
+        $('#pPhotoClear').onclick = function () { editPhoto = null; photoPrev(); };
+        function compress(file, cb) {
+            var img = new Image(), url = URL.createObjectURL(file);
+            img.onload = function () {
+                var sc = Math.min(1, 900 / Math.max(img.width, img.height));
+                var c = document.createElement('canvas');
+                c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                cb(c.toDataURL('image/jpeg', .82));
+                URL.revokeObjectURL(url);
+            };
+            img.onerror = function () { alert('Не удалось прочитать фото'); URL.revokeObjectURL(url); };
+            img.src = url;
+        }
+        $('#pPhotoInput').addEventListener('change', function () {
+            var f = this.files[0]; if (!f) return;
+            compress(f, function (d) { editPhoto = d; photoPrev(); });
+            this.value = '';
+        });
+        $('#pSave').onclick = function () {
+            try {
+                var nameOk = $('#pName').value.trim().length >= 2;
+                var priceOk = parseInt($('#pPrice').value, 10) >= 0;
+                $('#pName').classList.toggle('bad', !nameOk); $('.err[data-for="pName"]').classList.toggle('show', !nameOk);
+                $('#pPrice').classList.toggle('bad', !priceOk); $('.err[data-for="pPrice"]').classList.toggle('show', !priceOk);
+                if (!nameOk || !priceOk) return;
+                var id = $('#pId').value || uid();
+                var p = { id: id, kind: $('#pKind').value, name: $('#pName').value.trim(), price: parseInt($('#pPrice').value, 10), status: $('#pStatus').value, pal: $('#pPal').value, desc: $('#pDesc').value.trim(), photo: editPhoto };
+                var ex = store.products.filter(function (x) { return x.id === id; })[0];
+                if (ex) store.products = store.products.map(function (x) { return x.id === id ? p : x; }); else store.products.unshift(p);
+                if (save()) { renderProducts(); loadProduct(null); alert('Позиция сохранена'); } else alert('Хранилище переполнено — удалите часть фото');
+            } catch (e) { alert('Ошибка сохранения: ' + e.message); }
+        };
+        $('#pNew').onclick = function () { loadProduct(null); };
+
+        /* ---------- Цветы (с фото) ---------- */
+        var editPhotoT = null;
+        function photoPrevT() { $('#tPhotoPrev').innerHTML = editPhotoT ? '<img src="' + editPhotoT + '" alt="">' : 'Нет фото'; }
+        function renderTypes() {
+            $('#tCount').textContent = store.types.length;
+            $('#tList').innerHTML = store.types.map(function (t) {
+                var th = t.photo ? '<img src="' + t.photo + '" alt="">' : ROSE_ICON;
+                return '<div class="arow"><span class="th">' + th + '</span><span class="ai"><b>' + esc(t.name) + '</b><span>' + t.price + ' ₽ / стебель' + (t.photo ? ' · фото есть' : '') + '</span></span><span class="aa"><button class="iconbtn tedit" data-id="' + t.id + '" title="Редактировать">✎</button><button class="iconbtn del tdel" data-id="' + t.id + '" title="Удалить">✕</button></span></div>';
+            }).join('');
+            $$('.tedit').forEach(function (b) { b.onclick = function () { loadType(store.types.filter(function (x) { return x.id === b.dataset.id; })[0]); }; });
+            $$('.tdel').forEach(function (b) { b.onclick = function () { if (store.types.length <= 1) { alert('Нужен хотя бы один цветок'); return; } if (confirm('Удалить цветок?')) { store.types = store.types.filter(function (x) { return x.id !== b.dataset.id; }); save(); renderTypes(); } }; });
+        }
+        function loadType(t) {
+            $('#tFormTitle').textContent = t ? 'Редактирование' : 'Новый цветок';
+            $('#tId').value = t ? t.id : '';
+            $('#tName').value = t ? t.name : '';
+            $('#tPrice').value = t ? t.price : '';
+            editPhotoT = t ? (t.photo || null) : null; photoPrevT();
+        }
+        $('#tPhotoBtn').onclick = function () { $('#tPhotoInput').click(); };
+        $('#tPhotoClear').onclick = function () { editPhotoT = null; photoPrevT(); };
+        $('#tPhotoInput').addEventListener('change', function () {
+            var f = this.files[0]; if (!f) return;
+            compress(f, function (d) { editPhotoT = d; photoPrevT(); });
+            this.value = '';
+        });
+        $('#tSave').onclick = function () {
+            try {
+                var nameOk = $('#tName').value.trim().length >= 2;
+                var priceOk = parseInt($('#tPrice').value, 10) >= 0;
+                $('#tName').classList.toggle('bad', !nameOk); $('.err[data-for="tName"]').classList.toggle('show', !nameOk);
+                $('#tPrice').classList.toggle('bad', !priceOk); $('.err[data-for="tPrice"]').classList.toggle('show', !priceOk);
+                if (!nameOk || !priceOk) return;
+                var id = $('#tId').value || uid();
+                var t = { id: id, name: $('#tName').value.trim(), price: parseInt($('#tPrice').value, 10), photo: editPhotoT };
+                var ex = store.types.filter(function (x) { return x.id === id; })[0];
+                if (ex) store.types = store.types.map(function (x) { return x.id === id ? t : x; }); else store.types.push(t);
+                if (save()) { renderTypes(); loadType(null); alert('Цветок сохранён'); } else alert('Хранилище переполнено');
+            } catch (e) { alert('Ошибка сохранения: ' + e.message); }
+        };
+        $('#tNew').onclick = function () { loadType(null); };
+
+        /* ---------- Акции ---------- */
+        function loadPromos() { try { return JSON.parse(localStorage.getItem(LSP) || '[]'); } catch (e) { return []; } }
+        function savePromos(l) { try { localStorage.setItem(LSP, JSON.stringify(l)); return true; } catch (e) { return false; } }
+        function renderPromos() {
+            var list = loadPromos();
+            $('#pmCount').textContent = list.length;
+            var now = new Date().toISOString().slice(0, 10);
+            $('#pmList').innerHTML = list.map(function (p) {
+                var live = p.active && (!p.start || now >= p.start) && (!p.end || now <= p.end);
+                return '<div class="arow"><span class="th">' + (p.discount ? '−' + esc(p.discount) + '%' : '★') + '</span><span class="ai"><b>' + esc(p.title) + '</b><span>' + (live ? 'показывается на сайте' : (p.active ? 'ждёт даты' : 'скрыта')) + '</span></span><span class="aa">' +
+                    '<button class="iconbtn pmhide' + (p.active ? ' on' : '') + '" data-id="' + p.id + '" title="' + (p.active ? 'Скрыть' : 'Показать') + '">' + (p.active ? '◉' : '○') + '</button>' +
+                    '<button class="iconbtn pmedit" data-id="' + p.id + '" title="Редактировать">✎</button>' +
+                    '<button class="iconbtn del pmdel" data-id="' + p.id + '" title="Удалить">✕</button></span></div>';
+            }).join('') || '<p style="color:var(--color-gray-dark);font-size:.85rem">Акций нет.</p>';
+            $$('.pmhide').forEach(function (b) { b.onclick = function () { var l = loadPromos().map(function (x) { if (x.id === b.dataset.id) x.active = !x.active; return x; }); savePromos(l); renderPromos(); refreshSite(); }; });
+            $$('.pmedit').forEach(function (b) { b.onclick = function () { loadPromo(loadPromos().filter(function (x) { return x.id === b.dataset.id; })[0]); }; });
+            $$('.pmdel').forEach(function (b) { b.onclick = function () { if (confirm('Удалить акцию?')) { savePromos(loadPromos().filter(function (x) { return x.id !== b.dataset.id; })); renderPromos(); refreshSite(); } }; });
+        }
+        function loadPromo(p) {
+            $('#pmFormTitle').textContent = p ? 'Редактирование акции' : 'Новая акция';
+            $('#pmId').value = p ? p.id : '';
+            $('#pmTitle').value = p ? p.title : '';
+            $('#pmText').value = p ? (p.text || '') : '';
+            $('#pmDiscount').value = p ? (p.discount || '') : '';
+            $('#pmStart').value = p ? (p.start || '') : '';
+            $('#pmEnd').value = p ? (p.end || '') : '';
+            $('#pmActive').checked = p ? !!p.active : true;
+        }
+        $('#pmSave').onclick = function () {
+            try {
+                var ok = $('#pmTitle').value.trim().length >= 2;
+                $('#pmTitle').classList.toggle('bad', !ok); $('.err[data-for="pmTitle"]').classList.toggle('show', !ok);
+                if (!ok) { alert('Укажите название акции'); return; }
+                var list = loadPromos();
+                var id = $('#pmId').value || uid();
+                var disc = parseInt($('#pmDiscount').value, 10);
+                var p = { id: id, title: $('#pmTitle').value.trim(), text: $('#pmText').value.trim(), discount: (disc >= 0 && disc <= 90) ? disc : 0, start: $('#pmStart').value || '', end: $('#pmEnd').value || '', active: $('#pmActive').checked };
+                var ex = list.filter(function (x) { return x.id === id; })[0];
+                if (ex) list = list.map(function (x) { return x.id === id ? p : x; }); else list.unshift(p);
+                if (savePromos(list)) { renderPromos(); loadPromo(null); refreshSite(); alert('Акция сохранена'); } else alert('Не удалось сохранить акцию');
+            } catch (e) { alert('Ошибка сохранения акции: ' + e.message); }
+        };
+        $('#pmNew').onclick = function () { loadPromo(null); };
+
+        /* ---------- МЕДИА ---------- */
+        var SLOTS = [
+            { id: 'hero-bg', label: 'Фон главной страницы', type: 'photo' },
+            { id: 'hero-logo', label: 'Логотип на главной', type: 'photo' },
+            { id: 'tile-rozy', label: 'Плитка «Розы» (главная)', type: 'photo' },
+            { id: 'tile-mono', label: 'Плитка «Монобукеты» (главная)', type: 'photo' },
+            { id: 'tile-belye', label: 'Плитка «Бельё» (главная)', type: 'photo' },
+            { id: 'tile-set', label: 'Плитка «Комплекты» (главная)', type: 'photo' },
+            { id: 'onas-1', label: 'Интерьер 1 («О нас»)', type: 'photo' },
+            { id: 'onas-2', label: 'Интерьер 2 («О нас»)', type: 'photo' },
+            { id: 'onas-3', label: 'Интерьер 3 («О нас»)', type: 'photo' },
+            { id: 'onas-4', label: 'Интерьер 4 («О нас»)', type: 'photo' },
+            { id: 'video-main', label: 'Видео на главной', type: 'video' },
+            { id: 'video-belye', label: 'Видео на странице «Бельё»', type: 'video' },
+            { id: 'video-komplekty', label: 'Видео на странице «Комплекты»', type: 'video' }
+        ];
+        function getMedia() { try { return JSON.parse(localStorage.getItem(LSM) || '{}'); } catch (e) { return {}; } }
+        function saveMedia(m) { try { localStorage.setItem(LSM, JSON.stringify(m)); return true; } catch (e) { alert('Хранилище переполнено — сбросьте часть фото'); return false; } }
+        var mediaSlot = null;
+        function renderMedia() {
+            var m = getMedia();
+            var box = $('#mediaList'); if (!box) return;
+            box.innerHTML = SLOTS.map(function (s) {
+                var val = m[s.id] || '';
+                var th = s.type === 'photo' ? (val ? '<img src="' + val + '" alt="">' : PHOTO_ICON) : PLAY_ICON;
+                var ctrl = s.type === 'photo'
+                    ? '<button class="iconbtn mup" data-slot="' + s.id + '" title="Загрузить фото">⬆</button>'
+                    : '<input class="fi mpath" data-slot="' + s.id + '" value="' + esc(val) + '" placeholder="video/имя.mp4 или https://…" style="width:190px;padding:8px 10px;font-size:.78rem"><button class="iconbtn msave" data-slot="' + s.id + '" title="Сохранить путь">✓</button>';
+                return '<div class="arow"><span class="th">' + th + '</span><span class="ai"><b>' + s.label + '</b><span>' + (val ? (s.type === 'photo' ? 'фото загружено' : esc(val)) : 'не задано') + '</span></span><span class="aa">' + ctrl + '<button class="iconbtn del mclr" data-slot="' + s.id + '" title="Сбросить">✕</button></span></div>';
+            }).join('');
+            $$('.mup', box).forEach(function (b) { b.onclick = function () { mediaSlot = b.dataset.slot; $('#mediaPhotoInput').click(); }; });
+            $$('.msave', box).forEach(function (b) {
+                b.onclick = function () {
+                    var inp = box.querySelector('.mpath[data-slot="' + b.dataset.slot + '"]');
+                    var m = getMedia();
+                    var v = (inp.value || '').trim();
+                    if (v) m[b.dataset.slot] = v; else delete m[b.dataset.slot];
+                    if (saveMedia(m)) { renderMedia(); refreshSite(); }
+                };
+            });
+            $$('.mclr', box).forEach(function (b) {
+                b.onclick = function () {
+                    var m = getMedia(); delete m[b.dataset.slot];
+                    if (saveMedia(m)) { renderMedia(); refreshSite(); }
+                };
+            });
+        }
+        $('#mediaPhotoInput').addEventListener('change', function () {
+            var f = this.files[0]; if (!f || !mediaSlot) return;
+            compress(f, function (d) {
+                var m = getMedia(); m[mediaSlot] = d;
+                if (saveMedia(m)) { renderMedia(); refreshSite(); }
+                mediaSlot = null;
+            });
+            this.value = '';
+        });
+
+        /* ---------- Темы ---------- */
+        function markTheme() {
+            var t = ''; try { t = localStorage.getItem(LST) || ''; } catch (e) {}
+            $$('#themeGrid .theme-btn').forEach(function (b) { b.classList.toggle('active', (b.getAttribute('data-theme-set') || '') === t); });
+        }
+        $$('#themeGrid .theme-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var t = b.getAttribute('data-theme-set') || '';
+                try { localStorage.setItem(LST, t); } catch (e) {}
+                if (window.RKApplyTheme) window.RKApplyTheme(t);
+                else if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
+                markTheme();
+            });
+        });
+
+        /* ---------- Бэкап ---------- */
+        $('#backupCopy').onclick = function () {
+            var txt = JSON.stringify(store);
+            if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { alert('Скопировано'); }); else prompt('Скопируйте:', txt);
+        };
+        $('#backupApply').onclick = function () {
+            try {
+                var d = JSON.parse($('#backupTa').value);
+                if (!d || !d.types || !d.products) throw 0;
+                store = d; if (save()) { renderAll(); alert('Применено'); } else alert('Ошибка');
+            } catch (e) { alert('Неверный JSON'); }
+        };
+        $('#resetDemo').onclick = function () {
+            if (confirm('Сбросить ассортимент к исходному набору?')) { store = seed(); save(); renderAll(); alert('Сброшено'); }
+        };
+
+        renderGate();
+        refreshSite();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Роза от Кутюр | Телефон, адрес, QR, доставка</title>
+    <meta name="description" content="Контакты «Розы от Кутюр»: +7 (926) 964-26-58, roza.kutyur@mail.ru, Академика Северина 13. Ежедневно 9:00–21:00. Доставка Яндекс Go. WhatsApp, Instagram, Telegram.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        .page-hero{padding:150px 0 70px;background:var(--gradient-hero);text-align:center}
+        .page-hero h1{color:var(--color-white)}
+        .page-hero .lead{color:var(--color-gray-light);max-width:720px;margin:0 auto}
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:40px}
+        .contact-card{background:var(--color-white);border-radius:8px;box-shadow:var(--shadow-card);padding:26px 22px;border-top:3px solid var(--color-gold);transition:transform .3s,box-shadow .3s}
+        .contact-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+        .contact-card .c-icon{width:44px;height:44px;color:var(--color-bordo);margin-bottom:14px}
+        .contact-card h3{font-size:1.2rem;margin-bottom:8px}
+        .contact-card p{margin-bottom:6px;font-size:.95rem}
+        .contact-card a{color:var(--color-bordo);font-weight:600;text-decoration:none;word-break:break-word}
+        .contact-card a:hover{color:var(--color-gold)}
+        .map-frame{position:relative;height:420px;border-radius:8px;overflow:hidden;box-shadow:var(--shadow-card);margin-top:44px;background:var(--color-gray-light)}
+        .map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+        .qr-hint{text-align:center;color:var(--color-gray-dark);font-size:.9rem;margin-top:6px}
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="cPhone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="cMail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+        <symbol id="cPin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+        <symbol id="cClock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+        <symbol id="cCar" viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="17" r="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+        <symbol id="cChat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><span class="logo-text">Роза от Кутюр</span></a>
+            <nav>
+                <ul class="nav-menu" id="navMenu"><li><a href="index.html" class="nav-link">Главная</a></li><li><a href="rozy.html" class="nav-link">Розы</a></li><li><a href="monobukety.html" class="nav-link">Монобукеты</a></li><li><a href="belye.html" class="nav-link">Бельё</a></li><li><a href="komplekty.html" class="nav-link">Комплекты</a></li><li><a href="o-nas.html" class="nav-link">О нас</a></li><li><a href="kontakty.html" class="nav-link">Контакты</a></li><li><a href="admin.html" class="nav-link">Кабинет</a></li></ul>
+            </nav>
+            <a href="tel:+79269642658" class="phone-btn">+7 (926) 964-26-58</a>
+            <button class="burger" id="burgerBtn" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p class="lead">Позвоните, напишите или зайдите в гости. Ежедневно с 9:00 до 21:00, без перерывов — розы и кружево ждут вас.</p>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <svg class="c-icon"><use href="#cPhone"/></svg>
+                    <h3>Телефон</h3>
+                    <p><a href="tel:+79269642658">+7 (926) 964-26-58</a></p>
+                    <p>Звоните в рабочее время — подскажем наличие и соберём заказ.</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <svg class="c-icon"><use href="#cMail"/></svg>
+                    <h3>Почта</h3>
+                    <p><a href="mailto:roza.kutyur@mail.ru">roza.kutyur@mail.ru</a></p>
+                    <p>Для вопросов, сотрудничества и оптовых заказов.</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <svg class="c-icon"><use href="#cPin"/></svg>
+                    <h3>Адрес</h3>
+                    <p><a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9%2C%20%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D0%BA%D0%B0%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%2C%2013" target="_blank" rel="noopener">Академика Северина, 13</a></p>
+                    <p>Московская область, п.г.т. Мирный. Вход украшен розами.</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <svg class="c-icon"><use href="#cClock"/></svg>
+                    <h3>Режим работы</h3>
+                    <p><strong>Ежедневно 9:00 – 21:00</strong></p>
+                    <p>Без перерывов и выходных.</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <svg class="c-icon"><use href="#cCar"/></svg>
+                    <h3>Доставка</h3>
+                    <p><strong>Яндекс Go</strong></p>
+                    <p>Оформляется после подтверждения заказа в мессенджере.</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <svg class="c-icon"><use href="#cChat"/></svg>
+                    <h3>Мессенджеры</h3>
+                    <p><a href="https://wa.me/79269642658" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/roza.ot.couture" target="_blank" rel="noopener">Instagram</a> · <a href="https://t.me/+79269642658" target="_blank" rel="noopener">Telegram</a></p>
+                    <p>Все вопросы по наличию — лучше в личных сообщениях.</p>
+                </div>
+            </div>
+
+            <div class="map-frame fade-in">
+                <iframe title="Роза от Кутюр на карте" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9%2C%20%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D0%BA%D0%B0%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%2C%2013&z=16"></iframe>
+            </div>
+            <p class="qr-hint">Если карта не загрузилась — <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9%2C%20%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D0%BA%D0%B0%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%2C%2013" target="_blank" rel="noopener" style="color:var(--color-bordo);font-weight:600;">откройте адрес в Яндекс Картах</a>.</p>
+        </div>
+    </section>
+
+    <section class="section-dark">
+        <div class="container">
+            <h2 class="section-title text-center">Мы на связи</h2>
+            <p class="text-center qr-hint">Наведите камеру на QR-код или нажмите на плитку — откроется нужный мессенджер.</p>
+            <div class="qr-codes">
+                <div class="qr-code"><div class="qr-img"></div><p class="qr-label">WhatsApp</p></div>
+                <div class="qr-code"><div class="qr-img"></div><p class="qr-label">Instagram</p></div>
+                <div class="qr-code"><div class="qr-img"></div><p class="qr-label">Telegram</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+            <h2 class="section-title text-center">Как работает доставка</h2>
+            <div class="steps-grid">
+                <div class="step-item fade-in">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">💬</div>
+                    <h3>Подтверждаем</h3>
+                    <p>Вы пишете нам, мы уточняем наличие и собираем заказ под ваш повод.</p>
+                </div>
+                <div class="step-item fade-in">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📍</div>
+                    <h3>Адрес и время</h3>
+                    <p>Согласуем адрес, удобное окно доставки и стоимость Яндекс Go.</p>
+                </div>
+                <div class="step-item fade-in">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🚗</div>
+                    <h3>Курьер в пути</h3>
+                    <p>Вызываем Яндекс Доставку и передаём заказ курьеру в фирменной упаковке.</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top:40px;">
+                <a href="https://wa.me/79269642658?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%D1%81%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%BE%D0%B9." target="_blank" rel="noopener" class="btn-primary">Оформить заказ с доставкой</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Роза от Кутюр</h4>
+                    <p style="color:#F2F2F2;">Цветы, кружево, забота о себе и эксклюзивный подход — под одной крышей.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Разделы</h4>
+                    <ul class="footer-links">
+                        <li><a href="rozy.html">Розы</a></li>
+                        <li><a href="monobukety.html">Монобукеты</a></li>
+                        <li><a href="belye.html">Б е л ь ё</a></li>
+                        <li><a href="komplekty.html">Подарочные комплекты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+79269642658">+7 (926) 964-26-58</a></li>
+                        <li><a href="mailto:roza.kutyur@mail.ru">roza.kutyur@mail.ru</a></li>
+                        <li><a href="kontakty.html">Академика Северина, 13</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Режим работы</h4>
+                    <ul class="footer-links">
+                        <li>Ежедневно 9:00 – 21:00</li>
+                        <li>Без перерывов</li>
+                        <li>Доставка: Яндекс Go</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="qr-codes">
+                <div class="qr-code"><div class="qr-img"></div><p class="qr-label">WhatsApp</p></div>
+                <div class="qr-code"><div class="qr-img"></div><p class="qr-label">Instagram</p></div>
+                <div class="qr-code"><div class="qr-img"></div><p class="qr-label">Telegram</p></div>
+            </div>
+            <p class="copyright">© <span data-year>2026</span> Роза от Кутюр · Все права защищены</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/style-switcher.js"></script>`r`n</body>
+</html>

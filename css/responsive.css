@@ -1,0 +1,140 @@
+/* ============================================================
+   РОЗА ОТ КУТЮР — responsive.css
+   Фон героя, зерно, дрейф света, лепестки, скроллбар,
+   фокус, якоря, лайтбокс, мелкие экраны, reduced-motion
+   ============================================================ */
+
+/* --- Скроллбар в палитре бренда --- */
+html { scroll-behavior: smooth; }
+* { scrollbar-width: thin; scrollbar-color: #7B1E2B #1A1A1A; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #1A1A1A; }
+::-webkit-scrollbar-thumb { background: #7B1E2B; border-radius: 6px; border: 2px solid #1A1A1A; }
+::-webkit-scrollbar-thumb:hover { background: #C9A84C; }
+
+::selection { background: #C9A84C; color: #1A1A1A; }
+:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+
+/* --- Якоря ниже фиксированной шапки --- */
+section[id], [id].anchor { scroll-margin-top: 90px; }
+
+/* --- Шапка при скролле --- */
+header.scrolled { box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+
+/* --- Фон героя: собственная SVG-сцена фасада --- */
+.hero-bg {
+    background-image: url('../img/hero-bg.svg');
+    background-size: cover;
+    background-position: center;
+    opacity: .5;
+}
+
+/* --- Зерно поверх всей страницы --- */
+body::before {
+    content: '';
+    position: fixed; inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* --- Дрейфующий золотой свет в герое --- */
+.hero::after {
+    content: '';
+    position: absolute; inset: -20%;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(600px 400px at 22% 30%, rgba(201,168,76,.14), transparent 60%),
+        radial-gradient(520px 360px at 78% 72%, rgba(123,30,43,.4), transparent 62%);
+    animation: glowDrift 18s ease-in-out infinite alternate;
+}
+@keyframes glowDrift {
+    to { transform: translate3d(4%, -3%, 0) scale(1.08); }
+}
+
+/* --- Падающие лепестки --- */
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.petals i {
+    position: absolute; top: -8%;
+    width: 14px; height: 14px;
+    background: radial-gradient(circle at 35% 30%, #B03A48, #5a1220);
+    border-radius: 62% 38% 60% 40%;
+    opacity: .5;
+    animation: petalFall linear infinite;
+}
+.petals i:nth-child(1) { left: 8%;  animation-duration: 13s; animation-delay: 0s;   width: 12px; height: 12px; }
+.petals i:nth-child(2) { left: 22%; animation-duration: 17s; animation-delay: 2s;   background: radial-gradient(circle at 35% 30%, #E8D3B0, #9A7420); }
+.petals i:nth-child(3) { left: 37%; animation-duration: 15s; animation-delay: 5s; }
+.petals i:nth-child(4) { left: 52%; animation-duration: 19s; animation-delay: 1s;   width: 10px; height: 10px; }
+.petals i:nth-child(5) { left: 66%; animation-duration: 14s; animation-delay: 4s;   background: radial-gradient(circle at 35% 30%, #3a0d15, #12060a); }
+.petals i:nth-child(6) { left: 79%; animation-duration: 18s; animation-delay: 6s; }
+.petals i:nth-child(7) { left: 90%; animation-duration: 16s; animation-delay: 3s;   width: 11px; height: 11px; background: radial-gradient(circle at 35% 30%, #E8D3B0, #9A7420); }
+.petals i:nth-child(8) { left: 45%; animation-duration: 21s; animation-delay: 8s;   width: 9px; height: 9px; }
+@keyframes petalFall {
+    0%   { transform: translateY(-6vh) rotate(0deg); }
+    100% { transform: translateY(112vh) rotate(320deg); }
+}
+
+/* --- Арт плитки --- */
+.tile-art { width: 120px; height: 120px; }
+
+/* --- Скрытие карточек фильтром --- */
+.is-hidden { display: none !important; }
+
+/* --- Лайтбокс --- */
+.lb-lock { overflow: hidden; }
+.lightbox {
+    position: fixed; inset: 0; z-index: 3000;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(10,6,7,.92);
+    padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lb-stage { max-width: min(92vw, 1000px); margin: 0; text-align: center; }
+.lb-stage img {
+    max-width: 100%; max-height: 78vh; object-fit: contain;
+    border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    border: 1px solid rgba(201,168,76,.35);
+}
+.lb-cap { color: #F2F2F2; margin-top: 12px; font-size: .95rem; }
+.lb-count {
+    position: absolute; top: 18px; left: 22px;
+    color: #C9A84C; font-family: 'Playfair Display', serif; letter-spacing: 2px;
+}
+.lb-close, .lb-prev, .lb-next {
+    position: absolute; background: rgba(26,26,26,.7); color: #C9A84C;
+    border: 1px solid rgba(201,168,76,.5); border-radius: 50%;
+    width: 46px; height: 46px; font-size: 1.3rem; cursor: pointer;
+    display: grid; place-items: center; transition: .25s;
+}
+.lb-close:hover, .lb-prev:hover, .lb-next:hover { background: #C9A84C; color: #1A1A1A; }
+.lb-close { top: 14px; right: 16px; }
+.lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+/* --- Мелкие экраны --- */
+@media (max-width: 768px) {
+    .hero-logo { width: 88px; height: 88px; }
+    .qr-codes { flex-wrap: wrap; }
+    .lb-prev { left: 6px; } .lb-next { right: 6px; }
+    .lb-close { top: 8px; right: 8px; }
+    .video-container { margin: 24px 0; }
+    .tile-art { width: 96px; height: 96px; }
+}
+@media (max-width: 480px) {
+    .header-inner { padding: 12px 0; }
+    .logo-text { font-size: 1.15rem; }
+    .hero { padding-top: 70px; }
+    .quote-block::before { font-size: 5rem; top: -10px; }
+    .petals i:nth-child(n+6) { display: none; }
+}
+
+/* --- Уважение к reduced-motion --- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .fade-in { opacity: 1 !important; transform: none !important; }
+    .petals { display: none; }
+}
